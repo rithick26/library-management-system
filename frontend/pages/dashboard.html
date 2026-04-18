@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Library System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar"></header>
+
+
+<!-- ================= DASHBOARD ================= -->
+<section class="dashboard">
+
+    <h2 class="fade-in">📊 Dashboard Overview</h2>
+
+    <div class="stats-grid">
+
+        <div class="stat-card fade-in">
+            <h3>Total Books</h3>
+            <p id="totalBooks">0</p>
+        </div>
+
+        <div class="stat-card fade-in">
+            <h3>Available</h3>
+            <p id="availableBooks">0</p>
+        </div>
+
+        <div class="stat-card fade-in">
+            <h3>Borrowed</h3>
+            <p id="borrowedBooks">0</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= QUICK ACTIONS ================= -->
+<section class="quick-actions">
+
+    <button onclick="goToBooks()">📚 View Books</button>
+    <button onclick="openModal()">➕ Add Book</button>
+
+</section>
+
+
+<!-- ================= MODAL ================= -->
+<div id="modal" class="modal hidden">
+    <div class="modal-content">
+        <h2>Add New Book</h2>
+
+        <input id="title" placeholder="Title">
+        <input id="author" placeholder="Author">
+        <input id="year" type="number" placeholder="Year">
+        <input id="category" placeholder="Category">
+
+        <div class="modal-actions">
+            <button onclick="submitBook()">Submit</button>
+            <button onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ================= TOAST ================= -->
+<div id="toast" class="toast hidden"></div>
+
+
+<!-- ================= SCRIPTS ================= -->
+<script src="../assets/components/navbar.js"></script>
+<script src="../assets/components/modal.js"></script>
+<script src="../assets/components/toast.js"></script>
+
+<script src="../assets/js/api.js"></script>
+
+<script>
+    // ================= INIT =================
+    document.addEventListener("DOMContentLoaded", async () => {
+        renderNavbar();
+        loadDashboard();
+    });
+
+
+    // ================= LOAD DASHBOARD =================
+    async function loadDashboard() {
+        const books = await fetchBooks();
+
+        const total = books.length;
+        const available = books.filter(b => b.available).length;
+        const borrowed = total - available;
+
+        document.getElementById("totalBooks").innerText = total;
+        document.getElementById("availableBooks").innerText = available;
+        document.getElementById("borrowedBooks").innerText = borrowed;
+    }
+
+
+    // ================= NAVIGATION =================
+    function goToBooks() {
+        window.location.href = "../index.html";
+    }
+</script>
+
+</body>
+</html>

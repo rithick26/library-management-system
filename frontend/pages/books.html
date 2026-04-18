@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books - Library System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar"></header>
+
+
+<!-- ================= CONTROLS ================= -->
+<section class="controls">
+
+    <input type="text" id="searchInput" placeholder="🔍 Search by title or author">
+
+    <select id="filterAvailability">
+        <option value="">All</option>
+        <option value="true">Available</option>
+        <option value="false">Borrowed</option>
+    </select>
+
+</section>
+
+
+<!-- ================= BOOK LIST ================= -->
+<main id="bookList" class="book-grid"></main>
+
+
+<!-- ================= MODAL ================= -->
+<div id="modal" class="modal hidden">
+    <div class="modal-content">
+        <h2>Add New Book</h2>
+
+        <input id="title" placeholder="Title">
+        <input id="author" placeholder="Author">
+        <input id="year" type="number" placeholder="Year">
+
+        <div class="modal-actions">
+            <button onclick="submitBook()">Submit</button>
+            <button onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ================= LOADER ================= -->
+<div id="loader" class="loader hidden"></div>
+
+<!-- ================= TOAST ================= -->
+<div id="toast" class="toast hidden"></div>
+
+
+<!-- ================= SCRIPTS ================= -->
+
+<!-- Components -->
+<script src="../assets/components/navbar.js"></script>
+<script src="../assets/components/bookCard.js"></script>
+<script src="../assets/components/modal.js"></script>
+<script src="../assets/components/toast.js"></script>
+
+<!-- Core JS -->
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/filters.js"></script>
+<script src="../assets/js/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+<script>
+    // ================= INIT =================
+    document.addEventListener("DOMContentLoaded", () => {
+        renderNavbar();
+        loadBooks();
+
+        // Events
+        document.getElementById("searchInput")
+            .addEventListener("input", handleSearchInput);
+
+        document.getElementById("filterAvailability")
+            .addEventListener("change", handleFilterChange);
+    });
+</script>
+
+</body>
+</html>

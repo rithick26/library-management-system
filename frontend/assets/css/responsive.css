@@ -1,0 +1,90 @@
+/* ================= TABLET (<= 768px) ================= */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .controls input,
+    .controls select {
+        width: 100%;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        padding: 15px;
+    }
+
+    .modal-content {
+        width: 90%;
+    }
+}
+
+
+/* ================= MOBILE (<= 480px) ================= */
+@media (max-width: 480px) {
+
+    .navbar h1 {
+        font-size: 18px;
+    }
+
+    .navbar button {
+        width: 100%;
+    }
+
+    .controls {
+        padding: 10px 15px;
+    }
+
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .book-card {
+        padding: 12px;
+    }
+
+    .card-actions {
+        flex-direction: column;
+    }
+
+    .card-actions button {
+        width: 100%;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .modal-content input {
+        font-size: 14px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+}
+
+
+/* ================= LARGE SCREENS (>= 1200px) ================= */
+@media (min-width: 1200px) {
+
+    .book-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+
+    .navbar {
+        padding: 20px 60px;
+    }
+
+    .controls {
+        padding: 20px 60px;
+    }
+}
